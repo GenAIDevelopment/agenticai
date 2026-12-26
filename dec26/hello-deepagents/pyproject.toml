@@ -1,0 +1,13 @@
+[project]
+name = "hello-deepagents"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "deepagents>=0.7.56",
+    "ipykernel>=7.4.0",
+    "langchain>=1.7.1",
+    "langchain-google-genai>=4.6.1",
+    "python-dotenv>=1.2.4",
+]
