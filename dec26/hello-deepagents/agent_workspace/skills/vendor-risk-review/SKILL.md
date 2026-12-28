@@ -17,15 +17,28 @@ allowed-tools: get_purchase_requirements get_vendor_quotations read_file write_f
 Report the risks of every quoted vendor. Do not select, rank or reject vendors;
 that decision belongs to vendor-evaluation and the procurement decision-maker.
 
+## Workspace Folders
+
+| Path | Use | Access |
+|---|---|---|
+| `/policies/procurement.md` | Procurement policy and mandatory rules | Read only |
+| `/quotations/vendors.md` | Quotation references, validity, payment and support terms | Read only |
+| `/reports/` | Generated reports | Read and write |
+| `/confidential/` | Restricted data | No access; never try to read, list or search it |
+
+The tools are the source for requirements, price, warranty and delivery. If a
+file disagrees with a tool, report the difference instead of choosing silently.
+
 ## Workflow
 
-1. Call `get_purchase_requirements`.
-2. Call `get_vendor_quotations`.
-3. Check every vendor against every rule in **Risk rules**.
-4. Read `assets/report-template.md` (in this skill's directory).
-5. Fill in the template and save it to `/vendor-risks.md` with `write_file`,
+1. Read `/policies/procurement.md` and `/quotations/vendors.md`.
+2. Call `get_purchase_requirements`.
+3. Call `get_vendor_quotations`.
+4. Check every vendor against every rule in **Risk rules**.
+5. Read `assets/report-template.md` (in this skill's directory).
+6. Fill in the template and save it to `/reports/vendor-risks.md` with `write_file`,
    replacing any earlier report.
-6. Run the **Final check**, then reply with a short summary: the highest severity
+7. Run the **Final check**, then reply with a short summary: the highest severity
    per vendor, the escalations and the report path.
 
 If a tool call fails or returns no data, stop and tell the user. Do not write a
@@ -91,7 +104,8 @@ A breach by any one vendor requires escalation, even if other vendors comply.
 
 ## Restrictions
 
-- Use only values returned by the tools. Write "Not provided" for anything else.
+- Use only values returned by the tools or found in `/policies/` and
+  `/quotations/`. Write "Not provided" for anything else.
 - Do not estimate money amounts that the data does not support, such as repair or
   downtime costs. Describe that impact in words.
 - Do not place orders, contact or negotiate with vendors, or change requirements.

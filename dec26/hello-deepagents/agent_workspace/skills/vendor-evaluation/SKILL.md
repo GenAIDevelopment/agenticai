@@ -10,7 +10,21 @@ description: >
 
 Recommend the lowest-priced vendor satisfying all mandatory procurment requirements.
 
+## Workspace Folders
+
+| Path | Use | Access |
+|---|---|---|
+| `/policies/procurement.md` | Procurement policy and mandatory rules | Read only |
+| `/quotations/vendors.md` | Quotation references, validity, payment and support terms | Read only |
+| `/reports/` | Generated reports | Read and write |
+| `/confidential/` | Restricted data | No access; never try to read, list or search it |
+
+The tools are the source for requirements, price, warranty and delivery. If a
+file disagrees with a tool, report the difference instead of choosing silently.
+
 ## Procedure
+
+Before you start, read /policies/procurement.md and /quotations/vendors.md
 
 1. Retrieve purchase requirements using get_purchase_requirements
 
@@ -44,7 +58,9 @@ Populate the report using verified business data
 
 Prepare a report 
 
-Save the report to /vendor-evaluations.md
+Save the report to /reports/vendor-evaluations.md
+
+Take the approver for the order value from the policy and state it under Approval status
 
 Never place a purchase order.
 Never invent missing commerical information
